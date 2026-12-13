@@ -14,8 +14,10 @@
     let visibleCount = 0;
 
     toolCards.forEach((card) => {
-      const categoryMatches = activeFilter === "all" || card.dataset.category === activeFilter;
-      const searchText = `${card.dataset.search || ""} ${card.textContent || ""}`.toLowerCase();
+      const categoryMatches =
+        activeFilter === "all" || card.dataset.category === activeFilter;
+      const searchText =
+        `${card.dataset.search || ""} ${card.textContent || ""}`.toLowerCase();
       const searchMatches = !query || searchText.includes(query);
       const visible = categoryMatches && searchMatches;
       card.hidden = !visible;
@@ -42,8 +44,10 @@
   // Press "/" to focus search, unless the user is already typing.
   document.addEventListener("keydown", (event) => {
     const target = event.target;
-    const typing = target instanceof HTMLElement &&
-      (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+    const typing =
+      target instanceof HTMLElement &&
+      (target.isContentEditable ||
+        ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
     if (event.key === "/" && !typing) {
       event.preventDefault();
       searchInput?.focus();
@@ -58,7 +62,10 @@
   menuToggle?.addEventListener("click", () => {
     const isOpen = primaryNav.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation",
+    );
   });
 
   primaryNav?.querySelectorAll("a").forEach((link) => {
